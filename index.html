@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>SwimTracker</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="app">
+    <header>
+      <h1>🏊 SwimTracker</h1>
+      <div class="header-controls">
+        <label>
+          Pool length
+          <input id="poolLength" type="number" min="10" value="25" /> m
+        </label>
+        <label>
+          Unit
+          <select id="unit">
+            <option value="m">meters (m)</option>
+            <option value="yd">yards (yd)</option>
+          </select>
+        </label>
+        <label>
+          Stroke
+          <select id="strokeSelect">
+            <option>Freestyle</option>
+            <option>Backstroke</option>
+            <option>Breaststroke</option>
+            <option>Butterfly</option>
+            <option>Drill</option>
+          </select>
+        </label>
+      </div>
+    </header>
+
+    <section class="tracker">
+      <div class="timer-card">
+        <div class="time" id="timeDisplay">00:00.00</div>
+        <div class="controls">
+          <button id="startBtn">Start</button>
+          <button id="lapBtn" disabled>Lap</button>
+          <button id="pauseBtn" disabled>Pause</button>
+          <button id="resetBtn">Reset</button>
+        </div>
+        <div class="summary">
+          <div>Total laps: <span id="lapCount">0</span></div>
+          <div>Total distance: <span id="totalDist">0</span> <span id="unitLabel">m</span></div>
+          <div>Avg pace: <span id="avgPace">--:--</span> /100m</div>
+        </div>
+      </div>
+
+      <div class="laps-card">
+        <h3>Lap list</h3>
+        <div class="lap-actions">
+          <button id="manualLapBtn">Add manual lap</button>
+          <button id="saveSessionBtn">Save session</button>
+        </div>
+        <ol id="lapsList" class="laps-list"></ol>
+      </div>
+    </section>
+
+    <section class="history">
+      <h2>History</h2>
+      <div class="history-actions">
+        <button id="exportCsvBtn">Export CSV</button>
+        <button id="clearHistoryBtn">Clear history</button>
+      </div>
+      <ul id="historyList" class="history-list"></ul>
+
+      <div class="chart-card">
+        <h3>Last 7 sessions - distance</h3>
+        <canvas id="chart" width="600" height="160" aria-label="Progress chart"></canvas>
+      </div>
+    </section>
+
+    <footer>
+      <small>Built with ❤️ — no backend required. Data stored in your browser.</small>
+    </footer>
+  </main>
+
+  <!-- Manual lap modal -->
+  <div id="modal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-content">
+      <h3 id="modalTitle">Add manual lap</h3>
+      <label>Lap time (MM:SS.ss)
+        <input id="manualTime" placeholder="00:45.32" />
+      </label>
+      <label>Stroke
+        <select id="manualStroke">
+          <option>Freestyle</option>
+          <option>Backstroke</option>
+          <option>Breaststroke</option>
+          <option>Butterfly</option>
+          <option>Drill</option>
+        </select>
+      </label>
+      <div class="modal-actions">
+        <button id="modalAdd">Add</button>
+        <button id="modalCancel">Cancel</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js" defer></script>
+</body>
+</html>
